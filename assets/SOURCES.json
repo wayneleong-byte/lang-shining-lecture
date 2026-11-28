@@ -1,0 +1,435 @@
+{
+  "items": [
+    {
+      "file": "assets/works/jurui-tu.jpg",
+      "title": "聚瑞圖",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-2.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img1_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1544x1800"
+    },
+    {
+      "file": "assets/works/huadi-xianmang.jpg",
+      "title": "花底仙尨",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-2.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img1_2.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1076x1800"
+    },
+    {
+      "file": "assets/works/fangru-xianwen-ping.jpg",
+      "title": "仿汝釉青瓷弦紋瓶",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-2.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img1_9.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1551x1800"
+    },
+    {
+      "file": "assets/works/xiane-changchun-overview.jpg",
+      "title": "仙萼長春（總覽）",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1s.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "463x545"
+    },
+    {
+      "file": "assets/works/baijun-tu-overview.jpg",
+      "title": "百駿圖（全卷縮圖）",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-4.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img3_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "2400x1157"
+    },
+    {
+      "file": "assets/works/jin-chun-tu.jpg",
+      "title": "畫錦春圖",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-6.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img5_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "996x1800"
+    },
+    {
+      "file": "assets/works/kongque-kaiping.jpg",
+      "title": "畫孔雀開屏",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-6.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img5_2.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1532x1800"
+    },
+    {
+      "file": "assets/works/shijun-ruyicong.jpg",
+      "title": "畫十駿圖 如意驄",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-6.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img5_3.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1800x1674"
+    },
+    {
+      "file": "assets/works/shijunquan-ruhuangbao.jpg",
+      "title": "畫十駿犬茹黃豹",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-6.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img5_4.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1174x1800"
+    },
+    {
+      "file": "assets/works/jiaozhi-guoran.jpg",
+      "title": "畫交阯果然",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-6.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img5_5.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1387x1800"
+    },
+    {
+      "file": "assets/works/haixi-zhishicao.jpg",
+      "title": "畫海西知時草",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-6.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img5_6.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1171x1800"
+    },
+    {
+      "file": "assets/works/baiying.jpg",
+      "title": "畫白鷹",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-6.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img5_7.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1013x1800"
+    },
+    {
+      "file": "assets/works/shijunquan-shuanghuayao.jpg",
+      "title": "畫十駿犬霜花鷂",
+      "source_page": "https://theme.npm.edu.tw/Oversized11203/page-1",
+      "image_url": "https://theme.npm.edu.tw/fapi/ArtPic?id=158&w=0&h=0",
+      "credit": "台北故宮博物院",
+      "pixels": "1217x1800"
+    },
+    {
+      "file": "assets/decor/main-graphic.png",
+      "title": "神筆丹青特展主視覺",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/index.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/mainGraphic_topic.png",
+      "credit": "台北故宮博物院",
+      "pixels": "823x672"
+    },
+    {
+      "file": "assets/decor/peacock.png",
+      "title": "特展裝飾孔雀",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/index.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/peecock_1.png",
+      "credit": "台北故宮博物院",
+      "pixels": "660x602"
+    },
+    {
+      "file": "assets/works/xiane-changchun/01.jpg",
+      "title": "仙萼長春　牡丹",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1183x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/02.jpg",
+      "title": "仙萼長春　碧桃家燕",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_2.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1171x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/03.jpg",
+      "title": "仙萼長春　芍藥",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_3.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1179x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/04.jpg",
+      "title": "仙萼長春　海棠玉蘭",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_4.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1179x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/05.jpg",
+      "title": "仙萼長春　虞美人蝴蝶蘭",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_5.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1168x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/06.jpg",
+      "title": "仙萼長春　黃刺縻、魚兒牡丹、粉紅鸚嘴",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_6.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1193x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/07.jpg",
+      "title": "仙萼長春　石竹蝴蝶",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_7.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1198x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/08.jpg",
+      "title": "仙萼長春　櫻桃桑鳲",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_8.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1169x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/09.jpg",
+      "title": "仙萼長春　罌粟",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_9.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1177x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/10.jpg",
+      "title": "仙萼長春　紫白丁香爪哇雀",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_10.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1173x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/11.jpg",
+      "title": "仙萼長春　百合纏枝牡丹",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_11.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1176x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/12.jpg",
+      "title": "仙萼長春　翠竹牽牛",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_12.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1152x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/13.jpg",
+      "title": "仙萼長春　荷花慈姑彩蝶",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_13.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1184x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/14.jpg",
+      "title": "仙萼長春　豆花稷穗家雀",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_14.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1179x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/15.jpg",
+      "title": "仙萼長春　雞冠花",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_15.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1158x1400"
+    },
+    {
+      "file": "assets/works/xiane-changchun/16.jpg",
+      "title": "仙萼長春　菊花",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-3.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img2_1_16.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1163x1400"
+    },
+    {
+      "file": "assets/works/baijun-tu/part-1.jpg",
+      "title": "百駿圖　局部1",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-4.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img3_1_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "2000x1262"
+    },
+    {
+      "file": "assets/works/baijun-tu/part-2.jpg",
+      "title": "百駿圖　局部2",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-4.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img3_1_2.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "2000x1262"
+    },
+    {
+      "file": "assets/works/baijun-tu/part-3.jpg",
+      "title": "百駿圖　局部3",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-4.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img3_1_3.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "2000x1262"
+    },
+    {
+      "file": "assets/works/baijun-tu/part-4.jpg",
+      "title": "百駿圖　局部4",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-4.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img3_1_4.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "2000x1262"
+    },
+    {
+      "file": "assets/works/baijun-tu/part-5.jpg",
+      "title": "百駿圖　局部5",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-4.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img3_1_5.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "2000x1080"
+    },
+    {
+      "file": "assets/works/qipan/part-1.jpg",
+      "title": "四季花卉棋盤",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-2.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img1_4_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1800x1599"
+    },
+    {
+      "file": "assets/works/qipan/part-2.jpg",
+      "title": "四季花卉棋盤",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-2.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img1_4_2.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1692x1800"
+    },
+    {
+      "file": "assets/works/qipan/part-3.jpg",
+      "title": "四季花卉棋盤",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-2.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img1_4_3.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1800x1660"
+    },
+    {
+      "file": "assets/works/qipan/part-4.jpg",
+      "title": "四季花卉棋盤",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-2.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img1_4_4.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1800x1399"
+    },
+    {
+      "file": "assets/works/zheshan/part-1.jpg",
+      "title": "書畫合璧竹骨摺扇",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-2.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img1_5_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1800x1350"
+    },
+    {
+      "file": "assets/works/zheshan/part-2.jpg",
+      "title": "書畫合璧竹骨摺扇",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-2.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img1_5_2.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1800x1350"
+    },
+    {
+      "file": "assets/multimedia/toushi-kongque.jpg",
+      "title": "透視孔雀開屏圖",
+      "source_page": "https://theme.npm.edu.tw/exh105/hongkong/ch/page-3_2.html",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_1_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1600x1065"
+    },
+    {
+      "file": "assets/multimedia/sanbainian-huwang.jpg",
+      "title": "三百年回望郎世寧•八千里路雲和月",
+      "source_page": "https://theme.npm.edu.tw/exh105/hongkong/ch/page-3_2.html",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_2_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1600x1065"
+    },
+    {
+      "file": "assets/multimedia/hudong-zheshan.jpg",
+      "title": "互動書畫合璧摺扇",
+      "source_page": "https://theme.npm.edu.tw/exh105/hongkong/ch/page-3_2.html",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_3_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1600x1065"
+    },
+    {
+      "file": "assets/multimedia/caotu-baijun.jpg",
+      "title": "從郎世寧草圖看百駿圖",
+      "source_page": "https://theme.npm.edu.tw/exh105/hongkong/ch/page-3_2.html",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_5_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1600x1065"
+    },
+    {
+      "file": "assets/multimedia/hudong-juanzhou.jpg",
+      "title": "百駿圖互動卷軸",
+      "source_page": "https://theme.npm.edu.tw/exh105/hongkong/ch/page-3_2.html",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_9_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1600x1065"
+    },
+    {
+      "file": "assets/multimedia/baijun-huashi.jpg",
+      "title": "百駿圖畫室",
+      "source_page": "https://theme.npm.edu.tw/exh105/hongkong/ch/page-3_2.html",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_10_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1600x1065"
+    },
+    {
+      "file": "assets/multimedia/baihua-qiyuan.jpg",
+      "title": "百花綺園：仙萼長春新媒體藝術裝置",
+      "source_page": "https://theme.npm.edu.tw/exh105/hongkong/ch/page-3_2.html",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_11_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1600x1065"
+    },
+    {
+      "file": "assets/multimedia/xuni-pinghua.jpg",
+      "title": "虛擬畫瓶花",
+      "source_page": "https://theme.npm.edu.tw/exh105/hongkong/ch/page-3_2.html",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_12_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1600x1065"
+    },
+    {
+      "file": "assets/multimedia/linglei-qipan.jpg",
+      "title": "另類棋盤遊戲",
+      "source_page": "https://theme.npm.edu.tw/exh105/hongkong/ch/page-3_2.html",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_13_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1600x1065"
+    },
+    {
+      "file": "assets/multimedia/tansuo-huaniao.jpg",
+      "title": "探索郎世寧世界之花鳥走獸",
+      "source_page": "https://theme.npm.edu.tw/exh105/hongkong/ch/page-3_2.html",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_15_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "1600x1065"
+    },
+    {
+      "file": "assets/multimedia/app-zaixian.jpg",
+      "title": "流動應用程式：再現郎世寧",
+      "source_page": "https://theme.npm.edu.tw/exh105/hongkong/ch/page-3_2.html",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_22_1.jpg",
+      "credit": "台北故宮博物院",
+      "pixels": "550x978"
+    }
+  ],
+  "failed": [
+    {
+      "title": "從郎世寧草圖看百駿圖",
+      "url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_5_2.jpg",
+      "error": "failed https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_5_2.jpg"
+    }
+  ]
+}
