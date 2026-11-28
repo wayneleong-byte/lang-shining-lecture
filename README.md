@@ -2,7 +2,9 @@
 
 離線可投屏的 HTML 講座簡報，主題為郎世寧（Giuseppe Castiglione，1688–1766）。約三十分鐘。以瀏覽器打開 `index.html` 即可使用。
 
-線上版本（GitHub Pages）發布後，網址會寫在本倉庫說明中。
+線上版本：https://wayneleong-byte.github.io/lang-shining-lecture/
+
+倉庫：https://github.com/wayneleong-byte/lang-shining-lecture
 
 ## 如何使用
 
