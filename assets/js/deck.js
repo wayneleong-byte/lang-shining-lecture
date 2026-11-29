@@ -38,6 +38,9 @@
         );
       } catch (e) {}
     });
+    (root || document).querySelectorAll("video").forEach(function (v) {
+      try { v.pause(); } catch (e) {}
+    });
   }
 
   function applyStep(i, s) {
@@ -185,7 +188,7 @@
   function totalAllotted() {
     var sum = 0;
     for (var i = 0; i < total; i++) sum += allotted(i);
-    return sum || 3600;
+    return sum || 5400;
   }
 
   function show(i, s) {
@@ -358,6 +361,7 @@
       pageCd: tPage.text,
       pageOver: tPage.over,
       pageAllotted: (pm ? pm + " 分 " : "") + (ps ? ps + " 秒" : (pm ? "" : "0 秒")),
+      totalTarget: Math.round(totalAllotted() / 60),
       thumb: thumb || undefined
     };
   }
@@ -447,7 +451,7 @@
 
   document.addEventListener("click", function (e) {
     if (helpOpen) return;
-    if (e.target.closest && e.target.closest("button, a, .help, .notes-panel, iframe, .yt-wrap")) return;
+    if (e.target.closest && e.target.closest("button, a, .help, .notes-panel, iframe, .yt-wrap, video, .video-wrap, .qr-card")) return;
     next();
   });
 

@@ -560,6 +560,28 @@
       "title": "圖成百駿動畫畫面",
       "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_8_1.jpg",
       "credit": "台北故宮博物院"
+    },
+    {
+      "file": "assets/event/st-pauls-ruins.jpg",
+      "title": "大三巴牌坊／聖保祿學院教堂前壁遺存",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Restos_de_la_Catedral_de_San_Pablo,_Macao,_2013-08-08,_DD_02.jpg",
+      "credit": "Diego Delso，Wikimedia Commons，CC BY-SA 4.0"
+    },
+    {
+      "file": "assets/works/haitian-xuri.jpg",
+      "title": "郎世寧《海天旭日圖》",
+      "credit": "講座提供之公開圖；北京故宮博物院藏"
+    },
+    {
+      "file": "assets/event/poster-jianwanwu.jpg",
+      "title": "看見萬物講座海報",
+      "credit": "講座主辦提供"
+    },
+    {
+      "file": "assets/event/higgsfield-demo.mp4",
+      "title": "Higgsfield 圖生影片示範（約十秒本地拷貝）",
+      "source_page": "https://higgsfield.ai/s/1BGPBrL2FkM",
+      "credit": "講座示範影片，完整版請至原鏈接觀看"
     }
   ],
   "failed": [

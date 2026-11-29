@@ -38,7 +38,7 @@
   </header>
   <div id="preview-wrap"><div id="preview-ph">等待目前頁面縮圖……</div></div>
   <div class="timers">
-    <div class="timer" id="box-total"><div class="lab">全場剩餘（目標 60 分）</div><div class="val" id="cd-total">60:00</div></div>
+    <div class="timer" id="box-total"><div class="lab">全場剩餘（目標約 90 分）</div><div class="val" id="cd-total">90:00</div></div>
     <div class="timer" id="box-page"><div class="lab">本頁剩餘</div><div class="val" id="cd-page">--:--</div></div>
   </div>
   <div id="meta"></div>
@@ -61,6 +61,10 @@
           '第 ' + d.page + ' / ' + d.total + ' 頁　已過 ' + (d.clock || '00:00') + (d.running ? '（計時中）' : '（暫停）') +
           (d.pageAllotted ? '　本頁分配 ' + d.pageAllotted : '');
         document.getElementById('notes').textContent = d.notes || '（本頁無註記）';
+        if (d.totalTarget) {
+          var lab = document.querySelector('#box-total .lab');
+          if (lab) lab.textContent = '全場剩餘（目標約 ' + d.totalTarget + ' 分）';
+        }
         if (d.totalCd) setTimer(document.getElementById('cd-total'), document.getElementById('box-total'), d.totalCd, d.totalOver);
         if (d.pageCd) setTimer(document.getElementById('cd-page'), document.getElementById('box-page'), d.pageCd, d.pageOver);
         if (d.thumb) {
