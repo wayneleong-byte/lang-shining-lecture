@@ -48,6 +48,8 @@ html, body {
   visibility: hidden; pointer-events: none; z-index: 0;
 }
 .slide.is-active { visibility: visible; pointer-events: auto; z-index: 1; }
+/* 逐步揭示：尚未到步的元素先隱藏，避免進場動畫把它們一起帶出來 */
+[data-from]:not(.is-in) { visibility: hidden; opacity: 0; pointer-events: none; }
 .frame { width: min(1280px, 92vw); max-height: 100%; position: relative; z-index: 2; }
 .slide-cover .frame, .slide-wide .frame { width: min(1440px, 94vw); }
 
@@ -263,6 +265,7 @@ h1, h2, .title-serif { font-family: var(--font-serif); font-weight: 600; letter-
 .fig-row figure { margin: 0; }
 .fig-row img { width: 100%; height: 22vh; object-fit: contain; background: #0a0908; display: block; box-shadow: 0 0 0 1px var(--rule); }
 .fig-row.tall img { height: 36vh; }
+.fig-row.complete img { height: 32vh; object-fit: contain; object-position: center; background: #0a0908; }
 .fig-row figcaption { font-size: 1.1rem; color: var(--ink-dim); margin-top: 0.3rem; line-height: 1.45; letter-spacing: 0.02em; }
 .missing-card {
   min-height: 22vh; display: flex; align-items: center; justify-content: center; text-align: center;

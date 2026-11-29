@@ -133,14 +133,15 @@
     }
 
     if (reduce) {
-      gsap.set(slide.querySelectorAll(".enter"), { autoAlpha: 1, y: 0, x: 0, scale: 1 });
+      gsap.set(slide.querySelectorAll(".enter:not([data-from])"), { autoAlpha: 1, y: 0, x: 0, scale: 1 });
       var kb = slide.querySelector(".kenburns img");
       if (kb) gsap.set(kb, { scale: 1, x: 0, y: 0 });
       return;
     }
 
     ctx = gsap.context(function () {
-      var enters = slide.querySelectorAll(".enter");
+      // [data-from] 由 applyStep 負責逐步揭示；不可在進頁時把尚未到步的 .enter 一併淡入
+      var enters = slide.querySelectorAll(".enter:not([data-from])");
       if (enters.length) {
         gsap.fromTo(enters, { autoAlpha: 0, y: 22 }, {
           autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.08
