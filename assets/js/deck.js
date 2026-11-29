@@ -14,6 +14,9 @@
   var lastThumbIndex = -1;
   var lastThumbStep = -1;
   var captureBusy = false;
+  var thumbCache = {};
+  var captureQueued = false;
+  var captureFails = {};
   var bar = document.getElementById("bar");
   var pageNum = document.getElementById("pageNum");
   var notesPanel = document.getElementById("notesPanel");
@@ -309,38 +312,192 @@
     if (presenter && !presenter.closed) syncPresenter(false);
   }
 
+  function thumbKey(i, s) {
+    return String(i) + ":" + String(s);
+  }
+
+  function canvasLooksBlank(canvas) {
+    if (!canvas || canvas.width < 2 || canvas.height < 2) return true;
+    try {
+      var ctx = canvas.getContext("2d");
+      var w = canvas.width, h = canvas.height;
+      var data = ctx.getImageData(0, 0, w, h).data;
+      var hits = 0, samples = 0;
+      var xs = Math.max(1, Math.floor(w / 16));
+      var ys = Math.max(1, Math.floor(h / 12));
+      for (var y = 0; y < h; y += ys) {
+        for (var x = 0; x < w; x += xs) {
+          var p = (y * w + x) * 4;
+          samples++;
+          var a = data[p + 3], r = data[p], g = data[p + 1], b = data[p + 2];
+          if (a > 20 && (Math.abs(r - 16) > 22 || Math.abs(g - 14) > 22 || Math.abs(b - 12) > 22)) hits++;
+        }
+      }
+      return hits < Math.max(3, samples * 0.004);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function whenSlideReady(slide, done) {
+    var imgs = Array.prototype.slice.call(slide.querySelectorAll("img"));
+    var pending = imgs.filter(function (img) { return !img.complete || img.naturalWidth === 0; });
+    if (!pending.length) { done(); return; }
+    var left = pending.length;
+    var finished = false;
+    var finish = function () {
+      if (finished) return;
+      finished = true;
+      done();
+    };
+    var t = setTimeout(finish, 800);
+    pending.forEach(function (img) {
+      var tick = function () {
+        left -= 1;
+        if (left <= 0) { clearTimeout(t); finish(); }
+      };
+      img.addEventListener("load", tick, { once: true });
+      img.addEventListener("error", tick, { once: true });
+    });
+  }
+
   function captureThumb(cb) {
     if (typeof html2canvas !== "function") { if (cb) cb(null); return; }
-    if (captureBusy) return;
+    if (captureBusy) {
+      captureQueued = true;
+      return;
+    }
+    var i = index;
+    var s = step;
+    var key = thumbKey(i, s);
+    var slide = slides[i];
+    if (!slide) { if (cb) cb(null); return; }
     captureBusy = true;
-    var slide = slides[index];
-    var opts = {
-      scale: 0.35,
-      backgroundColor: "#100e0c",
-      logging: false,
-      useCORS: true,
-      allowTaint: true,
-      imageTimeout: 2000,
-      ignoreElements: function (el) {
-        if (!el || !el.classList) return false;
-        return el.classList.contains("notes-src") ||
-          el.classList.contains("notes-panel") ||
-          el.classList.contains("hint-bar") ||
-          el.id === "help" ||
-          el.tagName === "IFRAME";
+    var finishCapture = function (url, stale) {
+      captureBusy = false;
+      if (url && !stale) {
+        thumbCache[key] = url;
+        lastThumbAt = Date.now();
+        lastThumbIndex = i;
+        lastThumbStep = s;
+        captureFails[key] = 0;
+      } else if (!url && !stale) {
+        captureFails[key] = (captureFails[key] || 0) + 1;
       }
+      if (cb) cb(stale ? null : url);
+      drainThumbQueue();
     };
-    html2canvas(slide, opts).then(function (canvas) {
-      captureBusy = false;
-      var url = null;
-      try { url = canvas.toDataURL("image/jpeg", 0.72); } catch (e) {}
-      lastThumbAt = Date.now();
-      lastThumbIndex = index;
-      lastThumbStep = step;
-      if (cb) cb(url);
-    }).catch(function () {
-      captureBusy = false;
-      if (cb) cb(null);
+    var run = function () {
+      if (index !== i || step !== s) {
+        finishCapture(null, true);
+        return;
+      }
+      var rect = slide.getBoundingClientRect();
+      if (rect.width < 8 || rect.height < 8) {
+        finishCapture(null, false);
+        return;
+      }
+      var w = Math.max(1, Math.round(rect.width));
+      var h = Math.max(1, Math.round(rect.height));
+      var opts = {
+        scale: 0.35,
+        backgroundColor: "#100e0c",
+        logging: false,
+        useCORS: true,
+        allowTaint: false,
+        imageTimeout: 2000,
+        width: w,
+        height: h,
+        windowWidth: document.documentElement.clientWidth,
+        windowHeight: document.documentElement.clientHeight,
+        ignoreElements: function (el) {
+          if (!el || !el.classList) return false;
+          return el.classList.contains("notes-src") ||
+            el.classList.contains("notes-panel") ||
+            el.classList.contains("hint-bar") ||
+            el.id === "help" ||
+            el.tagName === "IFRAME";
+        },
+        onclone: function (doc, el) {
+          if (!el) return;
+          el.classList.add("is-active");
+          el.style.visibility = "visible";
+          el.style.opacity = "1";
+          el.style.position = "relative";
+          el.style.inset = "auto";
+          el.style.left = "0";
+          el.style.top = "0";
+          el.style.width = w + "px";
+          el.style.height = h + "px";
+          el.querySelectorAll("*").forEach(function (node) {
+            var fromAttr = node.getAttribute("data-from");
+            if (fromAttr !== null && !node.classList.contains("is-in")) {
+              node.style.visibility = "hidden";
+              node.style.opacity = "0";
+              return;
+            }
+            if (node.hasAttribute("data-stop")) {
+              var need = parseInt(node.getAttribute("data-stop"), 10);
+              if (isNaN(need)) need = 0;
+              if (s < need) {
+                node.style.visibility = "hidden";
+                node.style.opacity = "0";
+                return;
+              }
+            }
+            if (node.style && node.style.display === "none") return;
+            // Mid-GSAP enter / reveal: force the already-due content visible in the clone.
+            if (fromAttr !== null && node.classList.contains("is-in")) {
+              node.style.visibility = "visible";
+              node.style.opacity = "1";
+              node.style.transform = "none";
+              return;
+            }
+            var op = node.style && node.style.opacity;
+            var vis = node.style && node.style.visibility;
+            if (vis === "hidden" || op === "0" || (op && parseFloat(op) < 1 && !isNaN(parseFloat(op)))) {
+              node.style.visibility = "visible";
+              node.style.opacity = "1";
+              node.style.transform = "none";
+            }
+          });
+        }
+      };
+      html2canvas(slide, opts).then(function (canvas) {
+        var url = null;
+        var blank = canvasLooksBlank(canvas);
+        if (!blank) {
+          try { url = canvas.toDataURL("image/jpeg", 0.72); } catch (e) { url = null; }
+        }
+        var stale = (index !== i || step !== s);
+        finishCapture(url, stale);
+      }).catch(function () {
+        finishCapture(null, index !== i || step !== s);
+      });
+    };
+    whenSlideReady(slide, function () {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          setTimeout(run, 180);
+        });
+      });
+    });
+  }
+
+  function drainThumbQueue() {
+    if (!captureQueued) return;
+    captureQueued = false;
+    var key = thumbKey(index, step);
+    if (thumbCache[key]) {
+      if (presenter && !presenter.closed) {
+        try { presenter.postMessage(presenterPayload(thumbCache[key]), "*"); } catch (e) {}
+      }
+      return;
+    }
+    if ((captureFails[key] || 0) >= 3) return;
+    captureThumb(function (url) {
+      if (!presenter || presenter.closed || !url) return;
+      try { presenter.postMessage(presenterPayload(url), "*"); } catch (e) {}
     });
   }
 
@@ -353,6 +510,7 @@
     return {
       type: "sync",
       page: index + 1,
+      step: step,
       total: total,
       notes: notesText(index),
       clock: formatClock(),
@@ -369,13 +527,15 @@
 
   function syncPresenter(needThumb) {
     if (!presenter || presenter.closed) return;
+    var cached = needThumb ? thumbCache[thumbKey(index, step)] : null;
     try {
-      presenter.postMessage(presenterPayload(null), "*");
+      presenter.postMessage(presenterPayload(needThumb ? (cached || undefined) : undefined), "*");
     } catch (e) {}
     if (!needThumb) return;
-    if (Date.now() - lastThumbAt < 250 && lastThumbIndex === index && lastThumbStep === step) return;
+    if (cached) return;
     captureThumb(function (url) {
       if (!presenter || presenter.closed) return;
+      if (!url) return;
       try { presenter.postMessage(presenterPayload(url), "*"); } catch (e) {}
     });
   }

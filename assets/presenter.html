@@ -12,9 +12,9 @@
     header { padding:.7rem .9rem .4rem; flex:0 0 auto; }
     h1 { font-size:1.15rem; color:var(--gold); letter-spacing:.1em; margin:0 0 .35rem; font-weight:600; }
     .warn { color:var(--cin); font-size:.78rem; margin:0 0 .5rem; line-height:1.45; }
-    #preview-wrap { flex:0 1 auto; padding:0 .9rem; }
+    #preview-wrap { flex:0 1 auto; padding:0 .9rem; min-height:16vh; }
     #preview-wrap img, #preview-ph {
-      width:100%; height:auto; display:block; background:#100e0c;
+      width:100%; max-width:100%; height:auto; display:block; background:#100e0c;
       border:1px solid var(--line); max-height:42vh; object-fit:contain;
     }
     #preview-ph { color:var(--faint); min-height:16vh; display:flex; align-items:center; justify-content:center; font-size:.8rem; }
@@ -76,6 +76,7 @@
             wrap.appendChild(thumb);
           }
           thumb.src = d.thumb;
+          thumb.alt = '目前講解頁縮圖（第 ' + d.page + ' / ' + d.total + ' 頁' + (d.step ? '・第 ' + d.step + ' 步' : '') + '）';
         }
       }
       window.addEventListener('message', function (e) {
