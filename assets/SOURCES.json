@@ -581,6 +581,24 @@
       "file": "assets/event/ai-demo-clip.mp4",
       "title": "圖生影片示範（約十秒本地拷貝）",
       "credit": "講座示範短片，本地播放"
+    },
+    {
+      "file": "assets/works/shixue-zongpingshi.jpg",
+      "title": "視學圖版：縱平視與立方體",
+      "credit": "年希堯《視學》圖版",
+      "pixels": "1000x688"
+    },
+    {
+      "file": "assets/works/shixue-ionic-capital.jpg",
+      "title": "視學圖版：愛奧尼亞柱頭多視圖",
+      "credit": "年希堯《視學》圖版",
+      "pixels": "1000x675"
+    },
+    {
+      "file": "assets/works/shixue-interior-stairs.jpg",
+      "title": "視學圖版：九圖至十三圖（室內走廊、格子地面、樓梯）",
+      "credit": "年希堯《視學》圖版",
+      "pixels": "1000x675"
     }
   ],
   "failed": [

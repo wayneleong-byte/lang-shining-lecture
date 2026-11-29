@@ -281,6 +281,12 @@ h1, h2, .title-serif { font-family: var(--font-serif); font-weight: 600; letter-
 .split-text { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 2vw; align-items: start; }
 .split-text .side-figs img { width: 100%; max-height: 42vh; object-fit: contain; background: #0a0908; box-shadow: 0 0 0 1px var(--rule); }
 .split-text .side-figs figcaption { font-size: 1.1rem; color: var(--ink-faint); margin: 0.3rem 0 0.8rem; }
+.shixue-text .lead, .shixue-text .body { max-width: 46em; }
+.shixue-plates { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.7rem; margin-top: 0.85rem; align-items: start; }
+.shixue-plates figure { margin: 0; }
+.shixue-plates img { width: 100%; height: 32vh; object-fit: contain; object-position: center; background: #0a0908; display: block; box-shadow: 0 0 0 1px var(--rule); }
+.shixue-plates figcaption { font-size: 1.05rem; color: var(--ink-dim); margin-top: 0.3rem; line-height: 1.4; letter-spacing: 0.02em; }
+
 
 .agenda.six { grid-template-columns: 1fr 1fr; }
 .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1.4rem; margin-top: 0.6rem; }

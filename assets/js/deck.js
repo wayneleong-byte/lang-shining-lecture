@@ -242,9 +242,62 @@
     if (pageNum) pageNum.textContent = (index + 1) + " / " + total;
   }
 
+  function isShownOnSlide(el) {
+    var n = el;
+    while (n && n.nodeType === 1 && !n.classList.contains("slide")) {
+      if (n.classList.contains("notes-src") ||
+          n.classList.contains("hint-bar") ||
+          n.classList.contains("notes-panel") ||
+          n.id === "help") return false;
+      if (n.hasAttribute("data-from") && !n.classList.contains("is-in")) return false;
+      if (n.hasAttribute("data-stop")) {
+        var need = parseInt(n.getAttribute("data-stop"), 10);
+        if (!isNaN(need) && step < need) return false;
+      }
+      var cs = window.getComputedStyle(n);
+      if (cs.display === "none") return false;
+      n = n.parentElement;
+    }
+    return true;
+  }
+
+  function blockText(el) {
+    var clone = el.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll("br"), function (br) {
+      br.parentNode.replaceChild(document.createTextNode("\n"), br);
+    });
+    return (clone.textContent || "").replace(/\u00a0/g, " ").replace(/[ \t]+/g, " ").trim();
+  }
+
+  function visibleSlideText(slide) {
+    var nodes = slide.querySelectorAll(
+      "h1, h2, h3, h4, p, li, figcaption, dt, dd, blockquote, text.city-label, text.city-sub"
+    );
+    var list = [];
+    Array.prototype.forEach.call(nodes, function (el) {
+      if (isShownOnSlide(el)) list.push(el);
+    });
+    var lines = [];
+    list.forEach(function (el) {
+      var hasChild = list.some(function (other) { return other !== el && el.contains(other); });
+      if (hasChild) return;
+      var t = blockText(el);
+      if (!t) return;
+      t.split(/\n+/).forEach(function (line) {
+        line = line.replace(/\s+/g, " ").trim();
+        if (line && lines[lines.length - 1] !== line) lines.push(line);
+      });
+    });
+    return lines.join("\n");
+  }
+
   function notesText(i) {
-    var el = slides[i].querySelector(".notes-src");
-    return el ? el.textContent.replace(/^\s+|\s+$/g, "") : "";
+    // 第 50 頁起保留原稿講者註記；第 1–49 頁只用投影片上已顯示的文字
+    if (i >= 49) {
+      var el = slides[i].querySelector(".notes-src");
+      return el ? el.textContent.replace(/^\s+|\s+$/g, "") : "";
+    }
+    return visibleSlideText(slides[i]);
   }
 
   function formatClock() {
