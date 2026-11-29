@@ -578,10 +578,9 @@
       "credit": "講座主辦提供"
     },
     {
-      "file": "assets/event/higgsfield-demo.mp4",
-      "title": "Higgsfield 圖生影片示範（約十秒本地拷貝）",
-      "source_page": "https://higgsfield.ai/s/1BGPBrL2FkM",
-      "credit": "講座示範影片，完整版請至原鏈接觀看"
+      "file": "assets/event/ai-demo-clip.mp4",
+      "title": "圖生影片示範（約十秒本地拷貝）",
+      "credit": "講座示範短片，本地播放"
     }
   ],
   "failed": [

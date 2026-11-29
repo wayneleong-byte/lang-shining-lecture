@@ -451,7 +451,7 @@
 
   document.addEventListener("click", function (e) {
     if (helpOpen) return;
-    if (e.target.closest && e.target.closest("button, a, .help, .notes-panel, iframe, .yt-wrap, video, .video-wrap, .qr-card")) return;
+    if (e.target.closest && e.target.closest("button, a, .help, .notes-panel, iframe, .yt-wrap, video, .video-wrap")) return;
     next();
   });
 
