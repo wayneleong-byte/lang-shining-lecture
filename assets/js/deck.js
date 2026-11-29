@@ -9,6 +9,11 @@
   var panelOpen = false;
   var presenter = null;
   var clock = { start: null, elapsed: 0, running: false, id: null };
+  var slideTimer = { start: null, elapsed: 0 };
+  var lastThumbAt = 0;
+  var lastThumbIndex = -1;
+  var lastThumbStep = -1;
+  var captureBusy = false;
   var bar = document.getElementById("bar");
   var pageNum = document.getElementById("pageNum");
   var notesPanel = document.getElementById("notesPanel");
@@ -165,22 +170,42 @@
         gsap.fromTo(slide.querySelector(".cover-tag"), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.85, ease: "power3.out", delay: 0.55 });
         gsap.fromTo(slide.querySelector(".cover-meta"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, delay: 0.75 });
         var deco = slide.querySelector(".cover-deco");
-        if (deco) gsap.fromTo(deco, { autoAlpha: 0, x: 30, scale: 1.05 }, { autoAlpha: 0.58, x: 0, scale: 1, duration: 1.3, ease: "power2.out", delay: 0.2 });
+        if (deco) gsap.fromTo(deco, { autoAlpha: 0, x: 30, scale: 1.05 }, { autoAlpha: 0.2, x: 0, scale: 1, duration: 1.3, ease: "power2.out", delay: 0.2 });
+        var mosaic = slide.querySelector(".cover-mosaic");
+        if (mosaic) gsap.fromTo(mosaic, { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 1.1, ease: "power2.out", delay: 0.25 });
       }
     }, slide);
   }
 
-  function show(i, s, dir) {
-    if (i < 0) i = 0;
-    if (i >= total) i = total - 1;
-    var max = maxStep(i);
+
+  function allotted(i) {
+    var n = parseInt(slides[i].getAttribute("data-duration") || "0", 10);
+    return isNaN(n) ? 0 : n;
+  }
+  function totalAllotted() {
+    var sum = 0;
+    for (var i = 0; i < total; i++) sum += allotted(i);
+    return sum || 3600;
+  }
+
+  function show(i, s) {
+    if (i < 0) { i = 0; s = 0; }
+    if (i >= total) { i = total - 1; s = maxStep(i); }
+
     if (s < 0) {
-      if (i > 0) { i -= 1; s = maxStep(i); }
-      else s = 0;
-    }
-    if (s > max) {
-      if (i < total - 1) { i += 1; s = 0; }
-      else s = max;
+      if (i > 0) {
+        i -= 1;
+        s = maxStep(i);
+      } else {
+        s = 0;
+      }
+    } else if (s > maxStep(i)) {
+      if (i < total - 1) {
+        i += 1;
+        s = 0;
+      } else {
+        s = maxStep(i);
+      }
     }
 
     var changed = i !== index;
@@ -191,6 +216,7 @@
       step = s;
       slides[index].classList.add("is-active");
       enterSlide(index);
+      resetSlideTimer(false);
     } else {
       step = s;
     }
@@ -199,6 +225,8 @@
     try {
       history.replaceState(null, "", "#p" + (index + 1) + (step ? "." + step : ""));
     } catch (e) {}
+    updateNotes();
+    syncPresenter(changed || lastThumbStep !== step);
   }
 
   function updateChrome() {
@@ -213,17 +241,37 @@
   }
 
   function formatClock() {
-    var ms = clock.elapsed + (clock.running && clock.start ? Date.now() - clock.start : 0);
-    var sec = Math.floor(ms / 1000);
+    var sec = Math.floor(clockMs() / 1000);
     var m = Math.floor(sec / 60);
     var s = sec % 60;
     return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
   }
 
+  function clockMs() {
+    return clock.elapsed + (clock.running && clock.start ? Date.now() - clock.start : 0);
+  }
+  function slideMs() {
+    return slideTimer.elapsed + (slideTimer.start ? Date.now() - slideTimer.start : 0);
+  }
+  function fmtRemain(remainMs) {
+    var over = remainMs < 0;
+    var sec = Math.floor(Math.abs(remainMs) / 1000);
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    var t = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    return { text: (over ? "+" : "") + t, over: over };
+  }
+
   function updateNotes() {
     if (!notesPanel) return;
-    notesMeta.textContent = "第 " + (index + 1) + " / " + total + " 頁　建議時長 30 分鐘　已過 " + formatClock();
+    notesMeta.textContent = "第 " + (index + 1) + " / " + total + " 頁　已過 " + formatClock();
     notesBody.textContent = notesText(index);
+  }
+
+  function resetSlideTimer(andSync) {
+    slideTimer.elapsed = 0;
+    slideTimer.start = clock.running ? Date.now() : null;
+    if (andSync && presenter && !presenter.closed) syncPresenter(false);
   }
 
   function toggleClock() {
@@ -231,54 +279,114 @@
       clock.elapsed += Date.now() - clock.start;
       clock.running = false;
       clock.start = null;
+      if (slideTimer.start) {
+        slideTimer.elapsed += Date.now() - slideTimer.start;
+        slideTimer.start = null;
+      }
       if (clock.id) { clearInterval(clock.id); clock.id = null; }
     } else {
       clock.running = true;
       clock.start = Date.now();
-      clock.id = setInterval(function () { updateNotes(); if (presenter && !presenter.closed) syncPresenter(); }, 500);
+      slideTimer.start = Date.now();
+      clock.id = setInterval(function () {
+        updateNotes();
+        if (presenter && !presenter.closed) syncPresenter(false);
+      }, 400);
     }
     updateNotes();
+    if (presenter && !presenter.closed) syncPresenter(false);
   }
 
   function resetClock() {
     clock.elapsed = 0;
     clock.start = clock.running ? Date.now() : null;
+    resetSlideTimer(false);
     updateNotes();
-    if (presenter && !presenter.closed) syncPresenter();
+    if (presenter && !presenter.closed) syncPresenter(false);
   }
 
-  function syncPresenter() {
-    if (!presenter || presenter.closed) return;
-    presenter.postMessage({
+  function captureThumb(cb) {
+    if (typeof html2canvas !== "function") { if (cb) cb(null); return; }
+    if (captureBusy) return;
+    captureBusy = true;
+    var slide = slides[index];
+    var opts = {
+      scale: 0.35,
+      backgroundColor: "#100e0c",
+      logging: false,
+      useCORS: true,
+      allowTaint: true,
+      imageTimeout: 2000,
+      ignoreElements: function (el) {
+        if (!el || !el.classList) return false;
+        return el.classList.contains("notes-src") ||
+          el.classList.contains("notes-panel") ||
+          el.classList.contains("hint-bar") ||
+          el.id === "help" ||
+          el.tagName === "IFRAME";
+      }
+    };
+    html2canvas(slide, opts).then(function (canvas) {
+      captureBusy = false;
+      var url = null;
+      try { url = canvas.toDataURL("image/jpeg", 0.72); } catch (e) {}
+      lastThumbAt = Date.now();
+      lastThumbIndex = index;
+      lastThumbStep = step;
+      if (cb) cb(url);
+    }).catch(function () {
+      captureBusy = false;
+      if (cb) cb(null);
+    });
+  }
+
+  function presenterPayload(thumb) {
+    var tAll = fmtRemain(totalAllotted() * 1000 - clockMs());
+    var tPage = fmtRemain(allotted(index) * 1000 - slideMs());
+    var sec = allotted(index);
+    var pm = Math.floor(sec / 60);
+    var ps = sec % 60;
+    return {
       type: "sync",
       page: index + 1,
       total: total,
       notes: notesText(index),
       clock: formatClock(),
-      running: clock.running
-    }, "*");
+      running: clock.running,
+      totalCd: tAll.text,
+      totalOver: tAll.over,
+      pageCd: tPage.text,
+      pageOver: tPage.over,
+      pageAllotted: (pm ? pm + " 分 " : "") + (ps ? ps + " 秒" : (pm ? "" : "0 秒")),
+      thumb: thumb || undefined
+    };
+  }
+
+  function syncPresenter(needThumb) {
+    if (!presenter || presenter.closed) return;
+    try {
+      presenter.postMessage(presenterPayload(null), "*");
+    } catch (e) {}
+    if (!needThumb) return;
+    if (Date.now() - lastThumbAt < 250 && lastThumbIndex === index && lastThumbStep === step) return;
+    captureThumb(function (url) {
+      if (!presenter || presenter.closed) return;
+      try { presenter.postMessage(presenterPayload(url), "*"); } catch (e) {}
+    });
   }
 
   function openPresenter() {
-    if (presenter && !presenter.closed) { presenter.focus(); return; }
-    presenter = window.open("", "lang-shining-notes", "width=520,height=640");
+    if (presenter && !presenter.closed) { presenter.focus(); syncPresenter(true); return; }
+    presenter = window.open("assets/presenter.html", "lang-shining-notes", "width=560,height=800,resizable=yes,scrollbars=yes");
     if (!presenter) {
-      panelOpen = true;
-      notesPanel.hidden = false;
-      notesPanel.classList.add("is-open");
-      updateNotes();
+      var toast = document.getElementById("popupToast");
+      if (toast) {
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 4000);
+      }
       return;
     }
-    presenter.document.write(
-      "<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>講者註記</title>" +
-      "<style>body{font-family:sans-serif;background:#1b1713;color:#f3ead8;margin:0;padding:1.2rem;}h1{font-size:1rem;color:#d4b36a;letter-spacing:.12em;}#meta{color:#a8987c;margin:.4rem 0 1rem;}#notes{white-space:pre-wrap;line-height:1.65;font-size:1rem;}button{margin-right:.5rem;background:#2a241c;color:#f3ead8;border:1px solid #4a4030;padding:.35rem .7rem;cursor:pointer;}#warn{color:#e07a6a;font-size:.85rem;margin-bottom:.8rem;}</style></head><body>" +
-      "<p id='warn'>此視窗不會出現在投屏上。目標時長約 30 分鐘。</p>" +
-      "<h1>郎世寧講座 · 講者註記</h1><div id='meta'></div><div id='notes'></div>" +
-      "<p style='margin-top:1rem'><button id='tog'>開始／暫停計時</button><button id='reset'>重設計時</button></p>" +
-      "<script>(function(){function k(e){if(e.key===\"t\"||e.key===\"T\"){e.preventDefault();if(window.opener)window.opener.postMessage({type:\"timer-toggle\"},\"*\");}if(e.key===\"ArrowRight\"||e.key===\"PageDown\"||e.key===\" \"){e.preventDefault();if(window.opener)window.opener.postMessage({type:\"next\"},\"*\");}if(e.key===\"ArrowLeft\"||e.key===\"PageUp\"){e.preventDefault();if(window.opener)window.opener.postMessage({type:\"prev\"},\"*\");}}document.addEventListener(\"keydown\",k);document.getElementById(\"tog\").onclick=function(){window.opener&&window.opener.postMessage({type:\"timer-toggle\"},\"*\");};document.getElementById(\"reset\").onclick=function(){window.opener&&window.opener.postMessage({type:\"timer-reset\"},\"*\");};window.addEventListener(\"message\",function(e){if(!e.data||e.data.type!==\"sync\")return;document.getElementById(\"meta\").textContent=\"第 \"+e.data.page+\" / \"+e.data.total+\" 頁　已過 \"+e.data.clock+(e.data.running?\"（計時中）\":\"\");document.getElementById(\"notes\").textContent=e.data.notes||\"（本頁無註記）\";});})();<\/script></body></html>"
-    );
-    presenter.document.close();
-    setTimeout(syncPresenter, 80);
+    setTimeout(function () { syncPresenter(true); }, 160);
     if (!clock.running) toggleClock();
   }
 
@@ -301,8 +409,8 @@
     helpEl.classList.remove("is-open");
   }
 
-  function next() { show(index, step + 1, 1); }
-  function prev() { show(index, step - 1, -1); }
+  function next() { show(index, step + 1); }
+  function prev() { show(index, step - 1); }
 
   function parseHash() {
     var h = (location.hash || "").replace(/^#/, "");
@@ -324,9 +432,9 @@
     if (helpOpen && (key === " " || key === "Spacebar" || key === "Enter" || key === "ArrowRight" || key === "ArrowLeft")) return;
 
     if (key === "ArrowRight" || key === "PageDown" || key === " " || key === "Spacebar") { e.preventDefault(); next(); }
-    else if (key === "ArrowLeft" || key === "PageUp") { e.preventDefault(); prev(); }
-    else if (key === "Home") { e.preventDefault(); show(0, 0, -1); }
-    else if (key === "End") { e.preventDefault(); show(total - 1, 0, 1); }
+    else if (key === "ArrowLeft" || key === "PageUp" || key === "Backspace") { e.preventDefault(); prev(); }
+    else if (key === "Home") { e.preventDefault(); show(0, 0); }
+    else if (key === "End") { e.preventDefault(); show(total - 1, maxStep(total - 1)); }
     else if (key === "f" || key === "F") {
       e.preventDefault();
       if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
@@ -343,7 +451,7 @@
     next();
   });
 
-  helpEl.addEventListener("click", function (e) { if (e.target === helpEl) closeHelp(); });
+  if (helpEl) helpEl.addEventListener("click", function (e) { if (e.target === helpEl) closeHelp(); });
 
   window.addEventListener("message", function (e) {
     if (!e.data) return;
@@ -351,6 +459,8 @@
     if (e.data.type === "prev") prev();
     if (e.data.type === "timer-toggle") toggleClock();
     if (e.data.type === "timer-reset") resetClock();
+    if (e.data.type === "timer-reset-page") resetSlideTimer(true);
+    if (e.data.type === "presenter-ready") syncPresenter(true);
   });
 
   window.addEventListener("resize", function () {

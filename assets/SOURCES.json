@@ -423,6 +423,143 @@
       "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_22_1.jpg",
       "credit": "台北故宮博物院",
       "pixels": "550x978"
+    },
+    {
+      "file": "assets/maps/eurasia-nasa.jpg",
+      "title": "歐亞大陸衛星底圖（裁切）",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans.jpg",
+      "image_url": "https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans.jpg",
+      "credit": "NASA Visible Earth／Wikimedia Commons，公共領域"
+    },
+    {
+      "file": "assets/works/huashanshui.jpg",
+      "title": "畫山水",
+      "source_page": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/ch/page-2.html",
+      "image_url": "https://theme.npm.edu.tw/exh104/giuseppecastiglione/common/images/selection/img1_3.jpg",
+      "credit": "台北故宮博物院"
+    },
+    {
+      "file": "assets/works/dayue.jpg",
+      "title": "乾隆皇帝大閱圖",
+      "source_page": "https://commons.wikimedia.org/wiki/File:郎世宁乾隆皇帝大阅图轴.jpg",
+      "credit": "Wikimedia Commons"
+    },
+    {
+      "file": "assets/works/huaniao-zhou.jpg",
+      "title": "花鳥圖軸",
+      "source_page": "https://www.dpm.org.cn/collection/paint/231458.html",
+      "credit": "北京故宮博物院；圖取自 Wikimedia Commons"
+    },
+    {
+      "file": "assets/works/hongli-shelie.jpg",
+      "title": "弘曆射獵圖／乾隆皇帝射獵圖",
+      "credit": "Wikimedia Commons"
+    },
+    {
+      "file": "assets/works/shaolu.jpg",
+      "title": "哨鹿圖",
+      "credit": "Wikimedia Commons"
+    },
+    {
+      "file": "assets/works/zizaiyu.jpg",
+      "title": "自在驈",
+      "source_page": "https://minghuaji.dpm.org.cn/paint/detail?id=9ada456c201d4849ba84159eae966c4e",
+      "credit": "故宮名畫記"
+    },
+    {
+      "file": "assets/works/shiziyu.jpg",
+      "title": "獅子玉",
+      "source_page": "https://minghuaji.dpm.org.cn/paint/detail?id=5c50d04b8bbd4d7b832cc2852fe20014",
+      "credit": "故宮名畫記"
+    },
+    {
+      "file": "assets/works/jiaoyuan-muma.jpg",
+      "title": "郊原牧馬圖",
+      "credit": "Wikimedia Commons"
+    },
+    {
+      "file": "assets/works/wanshuyuan.jpg",
+      "title": "萬樹園賜宴圖",
+      "credit": "Wikimedia Commons"
+    },
+    {
+      "file": "assets/works/mashu.jpg",
+      "title": "馬術圖",
+      "source_page": "https://www.dpm.org.cn/collection/paint/233334.html",
+      "credit": "北京故宮博物院；圖取自 Wikimedia Commons"
+    },
+    {
+      "file": "assets/works/hongli-fuqin.jpg",
+      "title": "弘曆觀荷撫琴圖",
+      "source_page": "https://www.dpm.org.cn/collection/paint/228788.html",
+      "credit": "北京故宮博物院藏品頁縮圖"
+    },
+    {
+      "file": "assets/works/feiguzhuang.jpg",
+      "title": "乾隆帝妃古裝像",
+      "source_page": "https://www.dpm.org.cn/collection/paint/234313.html",
+      "credit": "北京故宮博物院；圖取自 Wikimedia Commons"
+    },
+    {
+      "file": "assets/works/xieqiqu-north.jpg",
+      "title": "諧奇趣北面（1786 西洋樓銅版）",
+      "credit": "Wikimedia Commons／檀香山藝術博物館"
+    },
+    {
+      "file": "assets/works/haiyantang-north.jpg",
+      "title": "海晏堂北面（1786 西洋樓銅版）",
+      "credit": "Wikimedia Commons"
+    },
+    {
+      "file": "assets/works/dashuifa-tongban.jpg",
+      "title": "大水法正面（《圓明園銅版畫》冊）",
+      "credit": "Wikimedia Commons"
+    },
+    {
+      "file": "assets/works/gedengshan.jpg",
+      "title": "格登山斫營圖",
+      "credit": "Wikimedia Commons"
+    },
+    {
+      "file": "assets/works/heishui.jpg",
+      "title": "黑水圍解圖",
+      "credit": "Wikimedia Commons"
+    },
+    {
+      "file": "assets/works/shixue-01.jpg",
+      "title": "視學書影",
+      "source_page": "https://www.shuge.org/",
+      "credit": "書格；雍正十三年增刊本，牛津大學博德利圖書館藏本掃描"
+    },
+    {
+      "file": "assets/works/shixue-03.jpg",
+      "title": "視學圖版",
+      "credit": "書格；雍正十三年增刊本，牛津大學博德利圖書館藏本掃描"
+    },
+    {
+      "file": "assets/works/baijun-gaoben.jpg",
+      "title": "百駿圖稿本",
+      "source_page": "https://www.metmuseum.org/art/collection/search/44632",
+      "credit": "美國大都會藝術博物館 1991.134；Wikimedia Commons"
+    },
+    {
+      "file": "assets/multimedia/zheshan-artifact-1.jpg",
+      "title": "書畫合璧竹骨摺扇圖像 1",
+      "source_page": "https://theme.npm.edu.tw/exh105/hongkong/ch/page-3_2.html",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_4_1.jpg",
+      "credit": "台北故宮博物院"
+    },
+    {
+      "file": "assets/multimedia/zheshan-artifact-2.jpg",
+      "title": "書畫合璧竹骨摺扇圖像 2",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_4_2.jpg",
+      "credit": "台北故宮博物院"
+    },
+    {
+      "file": "assets/multimedia/baijun-anim-1.jpg",
+      "title": "圖成百駿動畫畫面",
+      "image_url": "https://theme.npm.edu.tw/exh105/hongkong/common/images/selection/img1_8_1.jpg",
+      "credit": "台北故宮博物院"
     }
   ],
   "failed": [
